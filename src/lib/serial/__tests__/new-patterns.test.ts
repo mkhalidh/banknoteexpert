@@ -259,17 +259,17 @@ describe("deliberate classification decisions", () => {
 // ---------------------------------------------------------------------------
 
 describe("new pattern scores land on the right tier", () => {
-  it("true-binary families are Exceptional", () => {
-    expect(scoreSerial("11100111").tier).toBe("Exceptional"); // 99
-    expect(scoreSerial("11101110").tier).toBe("Exceptional"); // 99
-    expect(scoreSerial("11001010").tier).toBe("Exceptional"); // 98
-    expect(scoreSerial("12341234").tier).toBe("Exceptional"); // ladder-repeater 95
+  it("true-binary radar/repeater and ladder-repeater are Exceptional; plain true-binary is Very Rare", () => {
+    expect(scoreSerial("11100111").tier).toBe("Exceptional"); // true-binary-radar 92
+    expect(scoreSerial("11101110").tier).toBe("Exceptional"); // true-binary-repeater 92
+    expect(scoreSerial("11001010").tier).toBe("Very Rare"); // true-binary 77 (was 98)
+    expect(scoreSerial("12341234").tier).toBe("Exceptional"); // ladder-repeater 92
   });
 
-  it("near-true-binary scores its base of 55 as the primary", () => {
+  it("near-true-binary scores its base of 59 as the primary", () => {
     const r = scoreSerial("10001102");
     expect(r.matches[0]?.id).toBe("near-true-binary");
-    expect(r.matches[0]?.points).toBe(55);
+    expect(r.matches[0]?.points).toBe(59);
   });
 
   it("super-high-serial outranks high-serial", () => {
@@ -277,7 +277,7 @@ describe("new pattern scores land on the right tier", () => {
     expect(scoreSerial("96123457").matches[0]?.points).toBe(30);
   });
 
-  it("bookends is a low-but-nonzero Rare note (40)", () => {
-    expect(scoreSerial("12456712").matches[0]?.points).toBe(40);
+  it("bookends is a low-but-nonzero Notable note (34)", () => {
+    expect(scoreSerial("12456712").matches[0]?.points).toBe(34);
   });
 });
