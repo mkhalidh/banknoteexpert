@@ -54,7 +54,7 @@ export const content: PageContent = {
         {
           kind: "paragraph",
           text:
-            "Star note rarity rests on how many replacement notes were actually printed, which is a matter of public record. Those figures come from the Bureau of Engraving and Printing's monthly production reports at bep.gov: 287 monthly reports covering 1999 to 2025 were downloaded and parsed, and every run in our dataset carries a direct link to the exact report it was read from, so any figure the tool shows can be verified in one click.",
+            "Star note rarity rests on how many replacement notes were actually printed, which is a matter of public record. Those figures come from the Bureau of Engraving and Printing's monthly production reports at bep.gov. Our dataset holds 1,198 recorded star runs spanning 1976 to 2026, transcribed from the published BEP production tables, and every run names the report it was read from so any figure the tool shows can be checked against the source.",
         },
         {
           kind: "paragraph",
