@@ -16,7 +16,7 @@ export const content: PageContent = {
     "Print-run size is what decides rarity: a small run is what makes a star scarce.",
     "Most star notes carry only a modest premium; a few small runs are genuinely rare.",
     "A star note that is also a fancy serial is desirable on both counts.",
-    "Every matched run links to the BEP report so you can verify it independently.",
+    "Every matched run names the BEP monthly production report it comes from.",
   ],
   sections: [
     {
@@ -162,17 +162,17 @@ export const content: PageContent = {
         {
           kind: "paragraph",
           text:
-            "Run sizes and serial ranges come from the Bureau of Engraving and Printing's monthly production reports, and every matched run links straight to the source PDF so you can confirm it yourself. Value ranges are drawn from realised auction and sold-listing prices and carry a confidence label: \"estimate\" while the data is thin, \"indicative\" once it rests on a solid sample. We never invent a run figure or a price.",
+            "Run sizes and serial ranges come from the Bureau of Engraving and Printing's monthly production reports, and every matched run names the report it was transcribed from so you can confirm it yourself. Value ranges are drawn from realised auction and sold-listing prices and carry a confidence label: \"estimate\" while the data is thin, \"indicative\" once it rests on a solid sample. We never invent a run figure or a price.",
         },
         {
           kind: "paragraph",
           text:
-            "Linking each result to its source report is deliberate. Star note data is unusually verifiable, since the print runs are public record, so there is no reason to ask you to take a number on trust. If a run is not yet in our dataset, the tool says so rather than guessing, and you can find the figure in the same reports we draw from.",
+            "Naming the source behind each result is deliberate. Star note data is unusually verifiable, since the print runs are public record, so there is no reason to ask you to take a number on trust. If a run is not yet in our dataset, the tool says so rather than guessing, and you can find the figure in the same reports we draw from.",
         },
         {
           kind: "richtext",
           segments: [
-            "The print-run dataset is currently a small labelled sample while we transcribe the reports; the ",
+            "The print-run dataset covers 1,198 recorded star runs from the BEP monthly production reports; the ",
             { href: "/methodology/", label: "methodology page" },
             " explains the sources, the confidence levels and the limitations in full.",
           ],
@@ -247,7 +247,7 @@ export const content: PageContent = {
         {
           kind: "paragraph",
           text:
-            "From the Bureau of Engraving and Printing's monthly production reports, which publish the star note runs for each denomination, series and district. The dataset here is a clearly labelled sample for now, expanding as we transcribe more reports, and every entry links back to its source.",
+            "From the Bureau of Engraving and Printing's monthly production reports, which publish the star note runs for each denomination, series and district. The dataset here covers 1,198 recorded star runs transcribed from those reports, and every entry names the source it was read from.",
         },
         { kind: "subheading", text: "Can a star note also be a fancy serial number?" },
         {

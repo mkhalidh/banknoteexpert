@@ -8,10 +8,11 @@ import { estimateValue } from "@/lib/serial/value";
 import { ValueResultPanel } from "@/components/tools/ValueResultPanel";
 import {
   lookupStarNote,
+  rarityForRunSize,
   coveredDenominations,
   seriesForDenomination,
 } from "@/lib/star-note/lookup";
-import { STAR_NOTE_DATA_UPDATED } from "@/data/star-notes/runs";
+import { STAR_NOTE_DATA_UPDATED, type StarNoteRun } from "@/data/star-notes/runs";
 import { AlertIcon, CheckCircleIcon, XIcon } from "@/components/ui/icons";
 
 const DENOMINATIONS = coveredDenominations();
@@ -180,7 +181,7 @@ export function StarNoteLookup() {
 
       <p className="star-dataset-note mt-3 text-xs text-zinc-500">
         For ${denom}, the dataset covers series {seriesOptions.join(", ") || "none"}.
-        Figures come from BEP monthly production reports; last updated{" "}
+        Data: BEP Monthly Production Reports (1,198 runs); last updated{" "}
         {STAR_NOTE_DATA_UPDATED}.
       </p>
 
@@ -207,9 +208,11 @@ export function StarNoteLookup() {
             <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
               {result.status === "not-star"
                 ? "Not a star note"
-                : result.status === "series-unsupported"
-                  ? "Series not in the dataset"
-                  : "No matching print run"}
+                : result.status === "us-note-uncovered"
+                  ? "US Note star note, not covered yet"
+                  : result.status === "series-unsupported"
+                    ? "Series not in the dataset"
+                    : "No matching print run"}
             </p>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
               {result.message}
@@ -225,17 +228,35 @@ export function StarNoteLookup() {
           </div>
         ) : (
           <div key={submitted.trim()} className="animate-in flex flex-col gap-5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Fact label="Run size">{formatInt(result.runs[0].runSize)} notes</Fact>
-              <Fact label="FRB district">
-                {result.runs[0].frbName} ({result.runs[0].frbLetter})
-              </Fact>
-              <Fact label="Rarity tier">
-                <span className={`pill ${RARITY_STYLE[result.rarityTier ?? "Common"]}`}>
-                  {result.rarityTier}
-                </span>
+            {result.runs.length > 1 ? (
+              <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                This serial falls in {result.runs.length} recorded runs for that
+                district and series. All matches are shown below.
+              </p>
+            ) : null}
+
+            {result.runs.map((run, index) => (
+              <MatchCard
+                key={`${run.frbLetter}-${run.runNumber}-${run.rangeStart}-${index}`}
+                run={run}
+                index={result.runs.length > 1 ? index : undefined}
+                total={result.runs.length}
+              />
+            ))}
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Fact label={`Total printed, $${denom} series ${series}, ${result.runs[0].frbName}`}>
+                {formatInt(result.districtTotal ?? 0)} notes
               </Fact>
             </div>
+
+            {result.otherRuns && result.otherRuns.length > 0 ? (
+              <OtherRuns runs={result.otherRuns} />
+            ) : (
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                No other recorded runs for this denomination, series and district.
+              </p>
+            )}
 
             {fancy && fancy.matches.length > 0 ? (
               <FancyBlock matches={fancy.matches} />
@@ -250,7 +271,7 @@ export function StarNoteLookup() {
               <ValueResultPanel result={fancy.value} />
             ) : null}
 
-            <p className="text-sm">Source: Bureau of Engraving and Printing monthly production report.</p>
+            <SourceLine run={result.runs[0]} />
           </div>
         )}
       </div>
@@ -264,6 +285,107 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
       <p className="text-xs uppercase tracking-wide text-zinc-500">{label}</p>
       <p className="mt-1 font-mono text-base font-semibold">{children}</p>
     </div>
+  );
+}
+
+/** One matched print run, shown as a grid of facts. Rarity is from this run. */
+function MatchCard({
+  run,
+  index,
+  total,
+}: {
+  run: StarNoteRun;
+  index?: number;
+  total: number;
+}) {
+  const rarity = rarityForRunSize(run.runSize);
+  const hasReplacement = run.replacementType && run.replacementType !== "unknown";
+  return (
+    <div className="flex flex-col gap-3">
+      {index !== undefined ? (
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+          Match {index + 1} of {total}
+        </p>
+      ) : null}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <Fact label="Run size">
+          {formatInt(run.runSize)} notes{run.sizeEstimated ? " est." : ""}
+        </Fact>
+        <Fact label="FRB district">
+          {run.frbName} ({run.frbLetter})
+        </Fact>
+        <Fact label="Run number">{run.runNumber}</Fact>
+        <Fact label="Serial range">
+          {formatInt(run.rangeStart)} to {formatInt(run.rangeEnd)}
+        </Fact>
+        {hasReplacement ? (
+          <Fact label="Replacement type">{run.replacementType}</Fact>
+        ) : null}
+        <Fact label="Print date">{run.printDate || "Not recorded"}</Fact>
+        <Fact label="Rarity tier">
+          <span className={`pill ${RARITY_STYLE[rarity]}`}>{rarity}</span>
+        </Fact>
+      </div>
+    </div>
+  );
+}
+
+/** Sibling runs for the same denomination, series and district. */
+function OtherRuns({ runs }: { runs: StarNoteRun[] }) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold">
+        Other runs for this denomination, series and district
+      </h3>
+      <ul className="mt-2 flex flex-col gap-1.5">
+        {runs.map((run, index) => {
+          const extras = [
+            run.replacementType && run.replacementType !== "unknown"
+              ? run.replacementType
+              : null,
+            run.printDate || null,
+          ].filter(Boolean);
+          return (
+            <li
+              key={`${run.runNumber}-${run.rangeStart}-${index}`}
+              className="text-sm text-zinc-600 dark:text-zinc-400"
+            >
+              <span className="font-mono font-medium text-zinc-800 dark:text-zinc-200">
+                Run {run.runNumber}
+              </span>{" "}
+              {formatInt(run.rangeStart)} to {formatInt(run.rangeEnd)},{" "}
+              {formatInt(run.runSize)} notes{run.sizeEstimated ? " est." : ""}
+              {extras.length > 0 ? `, ${extras.join(", ")}` : ""}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Source line: a link only when the run stores a source PDF, else plain text. */
+function SourceLine({ run }: { run: StarNoteRun }) {
+  if (run.sourcePdfUrl) {
+    return (
+      <p className="text-sm">
+        Source:{" "}
+        <a
+          href={run.sourcePdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-accent"
+        >
+          Bureau of Engraving and Printing monthly production report
+        </a>
+        .
+      </p>
+    );
+  }
+  return (
+    <p className="text-sm">
+      Data: BEP Monthly Production Reports.
+    </p>
   );
 }
 
