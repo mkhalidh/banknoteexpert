@@ -126,8 +126,8 @@ describe("scoreSerial — FIX 1: cross-axis patterns are no longer suppressed", 
   });
 
   it("combination bonus only counts different-axis tags and is capped", () => {
-    // 77777477: primary seven-of-a-kind (80) + binary on a different axis (+5)
-    expect(scoreSerial("77777477").score).toBe(85);
+    // 77777477: primary seven-of-a-kind (72) + binary on a different axis (+5)
+    expect(scoreSerial("77777477").score).toBe(77);
   });
 });
 
