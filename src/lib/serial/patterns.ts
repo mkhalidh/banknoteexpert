@@ -271,7 +271,7 @@ export const patterns: PatternDefinition[] = [
     example: "77777777",
     detect: (d) => maxRepeat(d) === 8,
     rarityOdds: "1 in 10,000,000",
-    baseScore: 92,
+    baseScore: 94,
     href: hub("solid"),
   },
   {
@@ -282,7 +282,7 @@ export const patterns: PatternDefinition[] = [
     example: "77777771",
     detect: (d) => maxRepeat(d) === 7,
     rarityOdds: "1 in 138,889",
-    baseScore: 80,
+    baseScore: 72,
     href: hub("seven-of-a-kind"),
   },
   {
@@ -301,7 +301,7 @@ export const patterns: PatternDefinition[] = [
     // task's looser 1-in-4,409 figure (that one allowed the pair to be equal and
     // so included serials like 00000011, which the taxonomy classes as True Binary).
     rarityOdds: "1 in 4,960",
-    baseScore: 85,
+    baseScore: 54,
     href: hub("six-of-a-kind"),
   },
   {
@@ -312,7 +312,7 @@ export const patterns: PatternDefinition[] = [
     example: "55555123",
     detect: (d) => maxRepeat(d) === 5,
     rarityOdds: "1 in 245",
-    baseScore: 65,
+    baseScore: 39,
     href: hub("five-of-a-kind"),
   },
 
@@ -325,7 +325,7 @@ export const patterns: PatternDefinition[] = [
     example: "11100111",
     detect: (d) => isAllBinaryDigits(d) && isPalindrome(d),
     rarityOdds: "1 in 7,100,000",
-    baseScore: 99,
+    baseScore: 92,
     href: RADAR_HREF,
   },
   {
@@ -336,7 +336,7 @@ export const patterns: PatternDefinition[] = [
     example: "11101110",
     detect: (d) => isAllBinaryDigits(d) && isFourRepeat(d),
     rarityOdds: "1 in 7,100,000",
-    baseScore: 99,
+    baseScore: 92,
     href: hub("true-binary-repeater"),
   },
   {
@@ -346,8 +346,8 @@ export const patterns: PatternDefinition[] = [
     description: "One digit away from an all-0/1 serial (a single non-binary digit).",
     example: "10001102",
     detect: (d) => isNearTrueBinary(d),
-    rarityOdds: "1 in 5,500",
-    baseScore: 55,
+    rarityOdds: "1 in 12,207",
+    baseScore: 59,
     href: hub("near-true-binary"),
   },
   {
@@ -358,7 +358,7 @@ export const patterns: PatternDefinition[] = [
     example: "11001010",
     detect: (d) => isAllBinaryDigits(d),
     rarityOdds: "1 in 393,701",
-    baseScore: 98,
+    baseScore: 77,
     href: hub("true-binary"),
   },
 
@@ -371,7 +371,7 @@ export const patterns: PatternDefinition[] = [
     example: "12211221",
     detect: (d) => isRadarRepeater(d),
     rarityOdds: "1 in 1,100,000",
-    baseScore: 90,
+    baseScore: 82,
     href: "/fancy-serial-numbers/radar-repeater/",
   },
   {
@@ -382,7 +382,7 @@ export const patterns: PatternDefinition[] = [
     example: "11221122",
     detect: (d) => isFourRepeat(d) && blockIsDoubleBinary(d.slice(0, 4)),
     rarityOdds: "1 in 1,100,000",
-    baseScore: 85,
+    baseScore: 83,
     href: hub("double-binary-repeater"),
   },
   {
@@ -393,7 +393,7 @@ export const patterns: PatternDefinition[] = [
     example: "12341234",
     detect: (d) => isFourRepeat(d) && blockIsLadder(d.slice(0, 4)),
     rarityOdds: "1 in 7,100,000",
-    baseScore: 95,
+    baseScore: 92,
     href: LADDER_HREF,
   },
   {
@@ -404,7 +404,7 @@ export const patterns: PatternDefinition[] = [
     example: "12312312",
     detect: (d) => isTrinaryRepeater(d),
     rarityOdds: "1 in 138,889",
-    baseScore: 75,
+    baseScore: 72,
     href: hub("trinary-repeater"),
   },
   {
@@ -415,7 +415,7 @@ export const patterns: PatternDefinition[] = [
     example: "12121212",
     detect: (d) => isBookendsRepeater(d),
     rarityOdds: "1 in 1,100,000",
-    baseScore: 85,
+    baseScore: 83,
     href: hub("bookends-repeater"),
   },
   {
@@ -426,8 +426,8 @@ export const patterns: PatternDefinition[] = [
       "Exactly two distinct digits, with the first four digits repeating as the last four.",
     example: "10011001",
     detect: (d) => distinctCount(d) === 2 && isFourRepeat(d),
-    rarityOdds: "1 in 140,000",
-    baseScore: 70,
+    rarityOdds: "1 in 158,730",
+    baseScore: 72,
     href: hub("binary-repeater"),
   },
   {
@@ -444,7 +444,7 @@ export const patterns: PatternDefinition[] = [
       return true;
     },
     rarityOdds: "1 in 1,000,000",
-    baseScore: 78,
+    baseScore: 82,
     href: hub("super-repeater"),
   },
   {
@@ -455,7 +455,7 @@ export const patterns: PatternDefinition[] = [
     example: "24682468",
     detect: (d) => isFourRepeat(d),
     rarityOdds: "1 in 10,000",
-    baseScore: 62,
+    baseScore: 58,
     href: hub("repeater"),
   },
 
@@ -472,7 +472,7 @@ export const patterns: PatternDefinition[] = [
       return maxRepeat(inner) === inner.length;
     },
     rarityOdds: "1 in 1,111,111",
-    baseScore: 88,
+    baseScore: 82,
     href: "/fancy-serial-numbers/super-radar/",
   },
   {
@@ -483,7 +483,7 @@ export const patterns: PatternDefinition[] = [
     example: "11222211",
     detect: (d) => isBinaryRadar(d),
     rarityOdds: "1 in 158,730",
-    baseScore: 75,
+    baseScore: 72,
     href: RADAR_HREF,
   },
   {
@@ -494,7 +494,7 @@ export const patterns: PatternDefinition[] = [
     example: "11233211",
     detect: (d) => isPalindrome(d) && d[0] === d[1],
     rarityOdds: "1 in 100,000",
-    baseScore: 80,
+    baseScore: 70,
     href: RADAR_HREF,
   },
   {
@@ -505,7 +505,7 @@ export const patterns: PatternDefinition[] = [
     example: "12344321",
     detect: (d) => isPalindrome(d),
     rarityOdds: "1 in 10,000",
-    baseScore: 65,
+    baseScore: 58,
     href: RADAR_HREF,
   },
   {
@@ -516,7 +516,7 @@ export const patterns: PatternDefinition[] = [
     example: "12344321",
     detect: (d) => isPalindrome(d),
     rarityOdds: "1 in 10,000",
-    baseScore: 65,
+    baseScore: 58,
     href: RADAR_HREF,
   },
 
@@ -537,7 +537,7 @@ export const patterns: PatternDefinition[] = [
       );
     },
     rarityOdds: "1 in 1,000,000",
-    baseScore: 72,
+    baseScore: 83,
     href: hub("double-quad"),
   },
   {
@@ -547,8 +547,8 @@ export const patterns: PatternDefinition[] = [
     description: "Four adjacent pairs (AABBCCDD) built from exactly two distinct digits.",
     example: "11331111",
     detect: (d) => isFourPairs(d) && distinctCount(d) === 2,
-    rarityOdds: "1 in 140,000",
-    baseScore: 70,
+    rarityOdds: "1 in 158,730",
+    baseScore: 72,
     href: hub("binary-four-pairs"),
   },
   {
@@ -562,8 +562,8 @@ export const patterns: PatternDefinition[] = [
       const [a, b, c, e] = pairDigits(d).map(Number);
       return b === a + 1 && c === b + 1 && e === c + 1;
     },
-    rarityOdds: "1 in 1,666,667",
-    baseScore: 80,
+    rarityOdds: "1 in 14,285,714",
+    baseScore: 96,
     href: hub("ladder-four-pairs"),
   },
   {
@@ -574,7 +574,7 @@ export const patterns: PatternDefinition[] = [
     example: "11557744",
     detect: (d) => isFourPairs(d),
     rarityOdds: "1 in 10,000",
-    baseScore: 70,
+    baseScore: 58,
     href: hub("four-pairs"),
   },
 
@@ -587,8 +587,8 @@ export const patterns: PatternDefinition[] = [
       "The first two digits match the last two, and the whole serial uses only two distinct digits.",
     example: "79997779",
     detect: (d) => d.slice(0, 2) === d.slice(6, 8) && distinctCount(d) === 2,
-    rarityOdds: "1 in 5,000",
-    baseScore: 45,
+    rarityOdds: "1 in 35,842",
+    baseScore: 65,
     href: hub("bookends-binary"),
   },
   {
@@ -599,7 +599,7 @@ export const patterns: PatternDefinition[] = [
     example: "12456712",
     detect: (d) => d.slice(0, 2) === d.slice(6, 8),
     rarityOdds: "1 in 100",
-    baseScore: 40,
+    baseScore: 34,
     href: hub("bookends"),
   },
 
@@ -631,7 +631,7 @@ export const patterns: PatternDefinition[] = [
     example: "32122121",
     detect: (d) => isHammingOneFrom(d, isBinaryRadar),
     rarityOdds: "1 in 1,900",
-    baseScore: 50,
+    baseScore: 51,
     href: hub("near-binary-radar"),
   },
 
@@ -644,7 +644,7 @@ export const patterns: PatternDefinition[] = [
     example: "12345678",
     detect: (d) => isFullLadder(d),
     rarityOdds: "1 in 16,666,667",
-    baseScore: 85,
+    baseScore: 97,
     href: LADDER_HREF,
   },
   {
@@ -663,7 +663,7 @@ export const patterns: PatternDefinition[] = [
       return longestSequentialRun(d) >= 6;
     },
     rarityOdds: "1 in 35,286",
-    baseScore: 45,
+    baseScore: 65,
     href: "/fancy-serial-numbers/broken-ladder/",
   },
 
@@ -676,7 +676,7 @@ export const patterns: PatternDefinition[] = [
     example: "10101100",
     detect: (d) => distinctCount(d) === 2,
     rarityOdds: "1 in 8,749",
-    baseScore: 55,
+    baseScore: 57,
     href: "/fancy-serial-numbers/binary/",
   },
   {
@@ -687,7 +687,7 @@ export const patterns: PatternDefinition[] = [
     example: "11223312",
     detect: (d) => distinctCount(d) === 3,
     rarityOdds: "1 in 144",
-    baseScore: 40,
+    baseScore: 36,
     href: hub("trinary"),
   },
   {
@@ -701,8 +701,8 @@ export const patterns: PatternDefinition[] = [
       "Reads the same rotated 180 degrees; only digits 0, 1, 6, 8, 9 qualify.",
     example: "60000009",
     detect: (d) => isStrobogrammatic(d),
-    rarityOdds: "1 in ~15,000",
-    baseScore: 60,
+    rarityOdds: "1 in 160,000",
+    baseScore: 72,
     href: hub("flipper"),
   },
 
@@ -714,8 +714,8 @@ export const patterns: PatternDefinition[] = [
     description: "The digits form a valid MMDDYYYY, DDMMYYYY or YYYYMMDD calendar date.",
     example: "01011990",
     detect: (d) => isBirthday(d),
-    rarityOdds: "1 in ~275",
-    baseScore: 45,
+    rarityOdds: "1 in 525",
+    baseScore: 43,
     href: BIRTHDAY_HREF,
   },
   {
