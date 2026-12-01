@@ -31,10 +31,6 @@ for (const route of routes) {
       title: "Radar Repeater Serial Number on a Dollar Bill: What It Is, Rarity & Value | Banknote Expert",
       description: "What is a radar repeater serial number on a dollar bill? Learn the definition, see examples, check the rarity odds, and find what radar repeater notes actually sold for.",
     },
-    "/fancy-serial-numbers/solid/": {
-      title: "Solid Serial Number on a Dollar Bill: What It Is, Rarity & Value | Banknote Expert",
-      description: "What is a solid serial number on a dollar bill? See real examples, detector-based odds, value factors and verified sold ranges by condition.",
-    },
     "/fancy-serial-numbers/trinary/": {
       title: "Trinary Serial Number: Meaning, Rarity and Value",
       description: "A trinary note uses exactly three distinct digits in its eight-digit serial. See examples, rarity odds, value factors and check your serial for free.",
