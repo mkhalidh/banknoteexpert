@@ -20,7 +20,7 @@ describe("broken ladder guide", () => {
     }
   });
 
-  it("publishes an Article and breadcrumbs without FAQPage schema", () => {
+  it("publishes an Article, breadcrumbs and FAQPage schema from the visible FAQ", () => {
     const schema = pageGraph(content.meta.path, [
       { name: "Home", path: "/" },
       { name: "Fancy Serial Numbers", path: "/fancy-serial-numbers/" },
@@ -33,6 +33,8 @@ describe("broken ladder guide", () => {
       mainEntityOfPage: "https://www.banknoteexpert.com/fancy-serial-numbers/broken-ladder/",
     });
     expect(graph.some(node => node["@type"] === "BreadcrumbList")).toBe(true);
-    expect(graph.some(node => node["@type"] === "FAQPage")).toBe(false);
+    const faq = graph.find(node => node["@type"] === "FAQPage") as { mainEntity: unknown[] } | undefined;
+    const questions = content.sections.find(section => section.id === "faq")!.blocks.filter(block => block.kind === "subheading");
+    expect(faq?.mainEntity).toHaveLength(questions.length);
   });
 });

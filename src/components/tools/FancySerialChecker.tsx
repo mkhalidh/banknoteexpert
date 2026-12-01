@@ -57,6 +57,19 @@ export function FancySerialChecker() {
     return { score, value, isStar: parsed.isStar, normalized: parsed.normalized };
   }, [parsed]);
 
+  // Report a completed serial check to analytics. gtag() is defined inline on
+  // every page, so calls queue into dataLayer and flush even before the GA
+  // script finishes loading; no event is lost to the deferred tag.
+  useEffect(() => {
+    if (!analysis) return;
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "serial_checked", {
+      matched_patterns: analysis.score.matches.length,
+      rarity_score: analysis.score.score,
+      is_star: analysis.isStar,
+    });
+  }, [analysis]);
+
   const errorMessage = parsed && !parsed.ok ? parsed.error : null;
 
   function clear() {

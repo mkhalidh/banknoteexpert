@@ -63,3 +63,11 @@ next-env.d.ts
 # Local GSC SEO working strategy
 /SEO-STRATEGY.md
 config.bat
+
+# Local session notes / verification reports (not project artifacts)
+/SESSION-WORK-LOG.md
+/src/lib/serial/PATTERN-RARITY.md
+
+# SEO audit output (regenerable, local — not a deployment artifact)
+/banknoteexpert.com-audit/
+/SEO-CONNECT-GUIDE.md

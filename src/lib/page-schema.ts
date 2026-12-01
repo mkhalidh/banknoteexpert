@@ -36,6 +36,6 @@ export function pageGraph(path: string, crumbs: { name: string; path: string }[]
       else if (faqs.length) faqs[faqs.length - 1].answer += `${faqs[faqs.length - 1].answer ? " " : ""}${blockText(block)}`;
     }
   }
-  if (faqs.length && path !== "/fancy-serial-numbers/broken-ladder/") graph.push({ "@type": "FAQPage", mainEntity: faqs.filter(faq => faq.answer).map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
+  if (faqs.length) graph.push({ "@type": "FAQPage", mainEntity: faqs.filter(faq => faq.answer).map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
   return { "@context": "https://schema.org", "@graph": graph };
 }
